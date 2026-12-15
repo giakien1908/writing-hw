@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="color-scheme" content="only light"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bài tập Writing lớp T4</title>
+<meta name="claude:search" content="Trang xem bài tập viết tiếng Anh hằng tuần của một lớp học. Phụ huynh chọn tên học sinh để xem đề bài, bài làm đã sửa từng câu, cách viết hay hơn, điểm và nhận xét của giáo viên. Giống sổ liên lạc điện tử kèm vở bài tập có lời phê.">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:only light;--bg:#e3edf7;--ink:#18293b;--soft:#567089;--band:#a8cff2;--bink:#143150;--mint:#a5dbc4;--mink:#145c44;--acc:#2b6cb0;--chipbg:rgba(255,255,255,.5);--card:#f1f6fb;--paper:#d6e6f5;--line:#b9d0e6;--red:#cf2329;--green:#0f7c47;--sun:#f3e3a6;--late:#c2410c}
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:only light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:150px;scroll-behavior:auto}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Lexend,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,52px);padding-inline:max(5vw,16px)}
+.wrap{max-width:980px;margin:0 auto}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+
+<style>
+#home header{background:var(--band);color:var(--bink)}
+#home header p{margin:0;opacity:.85}
+h1{font-size:clamp(32px,6vw,50px);line-height:1.05;margin:8px 0 10px}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.card{display:flex;align-items:center;gap:14px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--ink);min-height:76px}
+.card:hover{border-color:var(--acc)}
+.av{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--mint);color:var(--mink);font-weight:700;font-size:18px}
+.card b{display:block;font-size:18px;font-weight:500}
+.card span{font-size:14px;color:var(--soft)}
+.hint{color:var(--soft);margin:0 0 16px}
+</style>
+<div id="home">
+<header class="band"><div class="wrap">
+<p id="cls"></p>
+<h1>Bài tập về nhà hằng tuần</h1>
+<p>Chọn tên con để xem đề bài, bài đã sửa, điểm và nhận xét.</p>
+</div></header>
+<main class="band"><div class="wrap">
+<p class="hint">Danh sách học sinh</p>
+<div class="pick" id="pick"></div>
+</div></main>
+</div>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--band);color:var(--bink);padding:10px max(5vw,16px) 12px}
+.top .wrap{display:flex;flex-direction:column;gap:10px}
+.row1{display:flex;align-items:center;gap:12px}
+.back{background:var(--chipbg);color:var(--bink);border:0;border-radius:10px;min-height:44px;padding:0 14px}
+.row1 h2{margin:0;font-size:clamp(22px,4vw,30px);line-height:1.1}
+.row1 small{display:block;font-size:13px;opacity:.85}
+.bar{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
+.chip{flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:2px;border:0;border-radius:10px;padding:7px 12px;min-height:44px;background:var(--chipbg);color:var(--bink);text-align:left}
+.chip b{font-size:15px}
+.chip i{font-style:normal;font-size:12px;padding:1px 8px;border-radius:99px}
+.ok{background:var(--mint);color:var(--mink)}.lt{background:#ffd8c8;color:#8a3515}.ms{background:#ffe0e0;color:#b4232a}
+</style>
+<div id="stu" hidden>
+<div class="top"><div class="wrap">
+<div class="row1"><button class="back" id="back" type="button">← Danh sách</button><div><h2 id="sn"></h2><small id="ss"></small></div></div>
+<nav class="bar" id="bar"></nav>
+</div></div>
+
+<style>
+.wk{border-bottom:1px solid var(--line)}
+.wh{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:6px}
+.wh h3{margin:0;font-size:26px;line-height:1.1}
+.tag{font-size:14px;padding:3px 12px;border-radius:99px}
+.score{margin-left:auto;display:flex;align-items:center;gap:10px}
+.score b{font-size:40px;line-height:1;color:var(--acc)}
+.score span{font-size:14px;padding:3px 10px;border-radius:8px;font-weight:500}
+.vg{background:var(--mint);color:var(--mink)}.g{background:var(--band);color:var(--bink)}
+.task{color:var(--soft);margin:0 0 14px}
+details{background:var(--paper);border-radius:12px;padding:10px 14px;margin-bottom:18px}
+summary{cursor:pointer;font-weight:500;min-height:30px}
+.imgs{display:grid;gap:10px;margin-top:10px}
+.imgs img{width:100%;border-radius:8px;border:1px solid var(--line)}
+.noimg{color:var(--soft);margin:8px 0 0}
+h4{font-size:17px;margin:20px 0 8px}
+.sents{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.sh,.sr{display:grid;grid-template-columns:34px minmax(0,1.15fr) minmax(0,1fr)}
+.sh{background:var(--paper);font-size:13px;color:var(--soft);font-weight:500}
+.sh div,.sr>div{padding:10px 12px}
+.sr{border-top:1px solid var(--line)}
+.n{color:var(--soft);font-size:13px;padding-top:13px!important}
+.st{font-size:16px}
+.st s{color:var(--red);text-decoration-thickness:2px}
+.st em{font-style:normal;color:var(--green);font-weight:500}
+.bt{background:var(--sun)}
+.bt:empty{background:none}
+.lab{grid-column:1/-1;background:var(--paper);font-weight:500;font-size:14px;color:var(--soft)}
+.lab+.sr,.sr.lab{border-top:1px solid var(--line)}
+.bl{display:none;font-size:13px;color:var(--soft)}
+@media(max-width:640px){.sh{display:none}.sr{grid-template-columns:28px minmax(0,1fr)}.bt{grid-column:2}.bt:not(:empty){margin:0 10px 10px 0;border-radius:8px}.bl{display:block}}
+ul.cm{margin:0;padding-left:20px}ul.cm li{margin:5px 0}
+.miss{background:var(--paper);border-radius:12px;padding:16px;color:var(--soft)}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--soft);margin-top:4px}
+.key s{color:var(--red)}.key em{font-style:normal;color:var(--green);font-weight:500}.key mark{background:var(--sun);color:inherit;padding:0 6px;border-radius:4px}
+foot{display:block}
+</style>
+<main id="weeks"></main>
+<footer class="band"><div class="wrap key"><span><s>Chữ gạch đỏ</s>: lỗi sai</span><span><em>Chữ xanh</em>: từ đúng</span><span><mark>Ô vàng</mark>: cách viết hay hơn</span><span>Điểm 9–10: Rất tốt · 8: Tốt</span></div></footer>
+</div>
+
+<script>
+{
+const D={"cls": "Writing A2+ · Lớp thứ Tư", "hw": {"04/11": {"t": "Viết 5–6 câu về bảng khảo sát sở thích của lớp 9A", "img": ["../t3/img/hw-0311.jpg"]}, "11/11": {"t": "Ghi chú cho bảng câu lạc bộ và viết đoạn Introduction 2–3 câu", "img": ["../t3/img/hw-1011a.jpg", "../t3/img/hw-1011b.jpg"]}, "18/11": {"t": "Viết 2 đoạn Introduction và Details về học sinh 9A sau lớp 9", "img": ["../t3/img/hw-1711.jpg"]}}, "s": [{"n": "Đức Trí", "id": "duc-tri", "nick": "", "w": []}, {"n": "Phương Anh", "id": "phuong-anh", "nick": "", "w": []}, {"n": "Nam Phong", "id": "nam-phong", "nick": "", "w": []}, {"n": "Hà Linh", "id": "ha-linh", "nick": "", "w": []}, {"n": "Trâm Anh", "id": "tram-anh", "nick": "", "w": []}, {"n": "Gia Uy", "id": "gia-uy", "nick": "", "w": [{"d": "04/11", "st": "missing"}, {"d": "11/11", "st": "ok", "sc": 10, "rows": [{"h": "I."}, {"h": "Write notes for the table"}, {"h": "1."}, {"h": "Introduction"}, {"s": [["N", "- Students join in four after-school clubs (Football, Music, Art, Chess) from grade 6 to 9."]]}, {"s": [["N", "- Total: 228 students."]]}, {"h": "2."}, {"h": "Main points"}, {"s": [["N", "- Most popular club: Football"]]}, {"s": [["N", "- Least popular club: Chess"]]}, {"s": [["N", "- Highest total number of club "], ["R", "member"], ["N", " "], ["G", "members"], ["N", ": Grade 9"]]}, {"s": [["N", "- Lowest total number of club "], ["R", "member"], ["N", " "], ["G", "members"], ["N", ": Grade 6 and grade 7"]]}, {"h": "3."}, {"h": "Details"}, {"s": [["N", "- Football: about 12 to 25 "], ["R", "member"], ["N", " "], ["G", "members"], ["N", " in each grade."], ["N", " Total: 75"]]}, {"s": [["N", "- Music: Grade 9-25 "], ["R", "other"], ["N", " "], ["G", "others"], ["N", "-10 - 15 – 20."], ["N", " Total: 70"]]}, {"s": [["N", "- Chess: Grade 6-5 grade 7-8 grade 8-10 grade 9-15."], ["N", " Total: 38"]]}, {"h": "II."}, {"h": "Write an introduction (2-3 sentences)"}, {"s": [["N", "The table shows how many students in different grades in a secondary school join in four clubs (Football, Music, Art and Chess)."]], "b": "The table shows how many students in Grades 6 to 9 join four after-school clubs."}, {"s": [["N", "Overall, Football is the most popular club but Chess is the "], ["R", "most unpopular"], ["N", " "], ["G", "least popular"], ["N", " club."]], "b": "Overall, football is the most popular club, while chess is the least popular."}], "c": ["Chú ý danh từ số nhiều (members, others)", "Dùng \"the least popular\", không dùng \"the most unpopular\"", "Con làm rất tốt, 10/10"]}, {"d": "18/11", "st": "ok", "sc": 8, "rows": [{"s": [["N", "- Introduction: The table shows "], ["R", "how many"], ["N", " "], ["G", "what"], ["N", " students in 9A did after grade 9 (after school)."]], "b": "The table shows what 36 students in class 9A did after they finished Grade 9."}, {"s": [["N", "There were 36 students in this class."]]}, {"s": [["N", "They finished school in 2025."]]}, {"s": [["N", "- Details: Overall, the number of "], ["R", "the"], ["N", " students "], ["G", "who"], ["N", " went to the public high school "], ["R", "is"], ["N", " "], ["G", "was"], ["N", " the highest but noone repeated grade 9."]], "b": "Overall, most students went to a public high school, and no one repeated Grade 9."}, {"s": [["N", "The number of "], ["R", "the"], ["N", " students "], ["G", "who"], ["N", " started at a local collage "], ["R", "is"], ["N", " "], ["G", "was"], ["N", " higher than "], ["G", "those who"], ["N", " started a job and decided to go abroad."]], "b": "More students started at a local college than started a job or went abroad."}], "c": ["Đề yêu cầu dùng quá khứ đơn: was, không dùng is", "Bài đúng cấu trúc 2 đoạn, có so sánh số liệu", "Con làm tốt nhưng cần chú ý ngữ pháp hơn nhé"]}]}, {"n": "Hoài An", "id": "hoai-an", "nick": "", "w": []}, {"n": "Phú Quý", "id": "phu-quy", "nick": "", "w": [{"d": "04/11", "st": "ok", "sc": 8, "rows": [{"s": [["N", "The students in class 9A talk about their hobbies."]], "b": "The table shows the free-time activities of ten students in class 9A."}, {"s": [["N", "This is the info I collected ."]]}, {"s": [["N", "All of the students listen to "], ["R", "the"], ["N", " music."]], "b": "Almost all of the students (9 out of 10) listen to music."}, {"s": [["N", "Not many students do yoga."]]}, {"s": [["N", "No students play golf."]]}, {"s": [["N", "A few students play football."]]}, {"s": [["N", "The number of students playing computer games is less than the number of students listening to music."]], "b": "Fewer students play computer games than listen to music."}, {"s": [["N", "The number of students playing computer games is bigger than the number of students going shopping.The number of students playing football is less than the number of students going shopping."]]}, {"s": [["N", "The number of students doing yoga is less than the number of students "], ["R", "doing yoga"], ["N", " "], ["G", "playing football"], ["N", "."]]}], "c": ["All of the students: số liệu 9/10, nên dùng a lot of", "listen to music, không dùng the", "Con làm tốt nhưng cần đọc kĩ đề bài hơn nhé", "Con có cố gắng phát triển ý"]}, {"d": "11/11", "st": "ok", "sc": 8, "rows": [{"s": [["N", "This is the number of students that are in after-school clubs, by grade."]], "b": "The table shows the number of students in after-school clubs, by grade."}, {"s": [["N", "Football- "], ["R", "the total having the highest-and"], ["N", " "], ["G", "has the highest total and"], ["N", " is enjoyed most by sixth-graders."]], "b": "Football has the highest total and is most popular with Grade 6."}, {"s": [["N", "Music-is enjoyed most by ninth-graders, and chess has the "], ["R", "least number of enjoyers"], ["N", " "], ["G", "fewest members"], ["N", "."]], "b": "Music is most popular with Grade 9, and chess has the fewest members."}, {"s": [["R", "The total is the highest of all with 228 people in the club"], ["N", " "], ["G", "There are 228 students in total"], ["N", "."]]}], "c": ["Bài cần tách rõ 2 phần: notes cho bảng và đoạn Introduction", "Thông tin đúng với bảng", "Con xem lại cách biểu đạt trong câu cho tự nhiên hơn nhé", "Con làm tốt nhưng cần đọc kĩ đề bài hơn nhé"]}, {"d": "18/11", "st": "ok", "sc": 8, "rows": [{"s": [["N", "This is the number of students that "], ["R", "have finished high school"], ["N", " "], ["G", "finished Grade 9"], ["N", " and some moved to other schools."]], "b": "The table shows what 36 students in class 9A did after they finished Grade 9."}, {"s": [["N", "The number of students that moved to high school "], ["R", "has"], ["N", " "], ["G", "had"], ["N", " the highest total of all with 24 students."]], "b": "Most students (24) went to a public high school."}, {"s": [["N", "No students repeated grade 9."]]}, {"s": [["N", "Only 1 student decided to go abroad."]]}, {"s": [["N", "8 students started at a local college."]], "b": "Some students (8) started at a local college, while a few (3) started a job."}, {"s": [["N", "3 students started a job."]]}, {"s": [["N", "The total is 36 students."]]}], "c": ["Bài cần chia 2 đoạn Introduction và Details, mỗi đoạn 2-3 câu", "Dùng thêm từ chỉ số lượng (a lot of, some, a few) và so sánh số liệu, không chỉ liệt kê số", "Cần đọc kĩ đề bài hơn"]}]}, {"n": "Minh Anh", "id": "minh-anh", "nick": "", "w": [{"d": "04/11", "st": "late", "sc": 8, "rows": [{"s": [["N", "The table "], ["R", "show"], ["N", " "], ["G", "shows"], ["N", " "], ["R", "the number of the students what they like doing"], ["N", " "], ["G", "what the students like doing"], ["N", " in their free-time."]], "b": "The table shows what ten students in class 9A like doing in their free time."}, {"s": [["N", "Listening to music and playing computer games are the most popular activities."]]}, {"s": [["N", "Some students like going shopping and playing football."]], "b": "Some students like going shopping, and a few like playing football."}, {"s": [["N", "Only one student likes doing yoga."]]}, {"s": [["N", "No students like playing golf."]]}], "c": ["Lần sau con nhớ chú ý deadline và nộp đúng hạn nhé!", "Dùng đúng like + V-ing, số liệu khớp bảng", "Xem lại câu mở đầu nhé", "Con làm tốt nhưng cần chú ý ngữ pháp hơn nhé"]}, {"d": "11/11", "st": "missing"}, {"d": "18/11", "st": "missing"}]}]};
+const $=id=>document.getElementById(id);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const ST={ok:['Đúng hạn','ok'],late:['Nộp trễ','lt'],missing:['Chưa nộp','ms']};
+const WK=Object.keys(D.hw);const wn=d=>'Week '+(WK.indexOf(d)+1);
+const go=id=>{const t=document.getElementById(id);if(!t)return;const off=document.querySelector('.top').offsetHeight+8;const y=t.getBoundingClientRect().top+window.scrollY-off;try{window.scrollTo({top:y,behavior:'smooth'})}catch(e){window.scrollTo(0,y)}};
+const lvl=s=>s>=9?['Rất tốt','vg']:['Tốt','g'];
+const ini=n=>n.split(' ').slice(-1)[0][0];
+$('cls').textContent=D.cls;
+const pk=$('pick');
+D.s.forEach(s=>{const b=el('button','card');b.type='button';b.id='c-'+s.id;
+ const last=s.w[s.w.length-1];
+ const t=el('div');t.append(el('b',null,s.n+(s.nick?' ('+s.nick+')':'')),el('span',null,last?s.w.filter(w=>w.st!=='missing').length+' bài · '+wn(last.d)+' ('+last.d+'): '+ST[last.st][0]:'Chưa có bài nào'));
+ b.append(t);b.onclick=()=>{location.hash=s.id};pk.append(b)});
+$('back').onclick=()=>{location.hash='';};
+function sent(segs){const d=el('div','st');segs.forEach(([k,t])=>d.append(k==='R'?el('s',null,t):k==='G'?el('em',null,t):document.createTextNode(t)));return d}
+function show(s){
+ $('sn').textContent=s.n+(s.nick?' ('+s.nick+')':'');
+ const done=s.w.filter(w=>w.st!=='missing');
+ $('ss').textContent=D.cls+' · '+done.length+'/'+s.w.length+' bài đã nộp';
+ const bar=$('bar');bar.replaceChildren();const m=$('weeks');m.replaceChildren();
+ if(!s.w.length){const sec=el('section','wk band');const wr=el('div','wrap');wr.append(el('div','miss','Con chưa có bài tập nào được chấm. Bài sẽ hiện ở đây sau buổi chấm đầu tiên.'));sec.append(wr);m.append(sec)}
+ [...s.w].reverse().forEach(w=>{
+  const id='w'+w.d.replace('/','-');
+  const c=el('button','chip');c.type='button';c.append(el('b',null,w.d+' - '+wn(w.d)+(w.sc?' · '+w.sc+' điểm':'')),el('i',ST[w.st][1],ST[w.st][0]));
+  c.onclick=()=>go(id);bar.append(c);
+  const sec=el('section','wk band');sec.id=id;const wr=el('div','wrap');
+  const h=el('div','wh');h.append(el('h3',null,'Tuần '+w.d+' - '+wn(w.d)),el('span','tag '+ST[w.st][1],ST[w.st][0]));
+  if(w.sc){const sc=el('div','score');const L=lvl(w.sc);sc.append(el('b',null,w.sc),el('span',L[1],L[0]));h.append(sc)}
+  const hw=D.hw[w.d];wr.append(h,el('p','task','Đề: '+hw.t));
+  const dt=el('details');dt.append(el('summary',null,'Xem hình đề bài'));
+  if(hw.img.length){const g=el('div','imgs');hw.img.forEach(u=>{const i=el('img');i.src=u;i.alt='Đề bài tuần '+w.d;i.loading='lazy';g.append(i)});dt.append(g)}
+  else dt.append(el('p','noimg','Chưa có hình đề bài tuần này.'));
+  wr.append(dt);
+  if(w.st==='missing'){wr.append(el('div','miss','Con chưa nộp bài tuần này.'))}
+  else{
+   wr.append(el('h4',null,'Bài làm đã sửa'));
+   const t=el('div','sents');const hd=el('div','sh');hd.append(el('div',null,'#'),el('div',null,'Bài của con'),el('div',null,'Cách viết hay hơn'));t.append(hd);
+   let n=0;
+   w.rows.forEach(r=>{
+    if(r.h){t.append(el('div','sr lab',r.h==='...'?'… (phần còn lại đã lược bớt)':r.h));return}
+    const row=el('div','sr');n++;row.append(el('div','n',n),sent(r.s));
+    const b=el('div','bt');if(r.b){b.append(el('span','bl','Cách viết hay hơn'),document.createTextNode(r.b))}row.append(b);t.append(row)});
+   wr.append(t,el('h4',null,'Nhận xét'));
+   const ul=el('ul','cm');w.c.forEach(x=>ul.append(el('li',null,x)));wr.append(ul);
+  }
+  sec.append(wr);m.append(sec)});
+}
+function route(){
+ const s=D.s.find(x=>x.id===location.hash.slice(1));
+ $('home').hidden=!!s;$('stu').hidden=!s;
+ if(s){show(s);window.scrollTo(0,0)}
+}
+addEventListener('hashchange',route);route();
+}
+</script>
+</body></html>

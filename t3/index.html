@@ -115,7 +115,7 @@ $('cls').textContent=D.cls;
 const pk=$('pick');
 D.s.forEach(s=>{const b=el('button','card');b.type='button';b.id='c-'+s.id;
  const last=s.w[s.w.length-1];
- const t=el('div');t.append(el('b',null,s.n+(s.nick?' ('+s.nick+')':'')),el('span',null,s.w.filter(w=>w.st!=='missing').length+' bài · '+wn(last.d)+' ('+last.d+'): '+ST[last.st][0]));
+ const t=el('div');t.append(el('b',null,s.n+(s.nick?' ('+s.nick+')':'')),el('span',null,last?s.w.filter(w=>w.st!=='missing').length+' bài · '+wn(last.d)+' ('+last.d+'): '+ST[last.st][0]:'Chưa có bài nào'));
  b.append(t);b.onclick=()=>{location.hash=s.id};pk.append(b)});
 $('back').onclick=()=>{location.hash='';};
 function sent(segs){const d=el('div','st');segs.forEach(([k,t])=>d.append(k==='R'?el('s',null,t):k==='G'?el('em',null,t):document.createTextNode(t)));return d}
@@ -124,6 +124,7 @@ function show(s){
  const done=s.w.filter(w=>w.st!=='missing');
  $('ss').textContent=D.cls+' · '+done.length+'/'+s.w.length+' bài đã nộp';
  const bar=$('bar');bar.replaceChildren();const m=$('weeks');m.replaceChildren();
+ if(!s.w.length){const sec=el('section','wk band');const wr=el('div','wrap');wr.append(el('div','miss','Con chưa có bài tập nào được chấm. Bài sẽ hiện ở đây sau buổi chấm đầu tiên.'));sec.append(wr);m.append(sec)}
  [...s.w].reverse().forEach(w=>{
   const id='w'+w.d.replace('/','-');
   const c=el('button','chip');c.type='button';c.append(el('b',null,w.d+' - '+wn(w.d)+(w.sc?' · '+w.sc+' điểm':'')),el('i',ST[w.st][1],ST[w.st][0]));
