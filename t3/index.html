@@ -115,7 +115,7 @@ $('cls').textContent=D.cls;
 const pk=$('pick');
 D.s.forEach(s=>{const b=el('button','card');b.type='button';b.id='c-'+s.id;
  const last=s.w[s.w.length-1];
- const t=el('div');t.append(el('b',null,s.n+(s.nick?' ('+s.nick+')':'')),el('span',null,last?s.w.filter(w=>w.st!=='missing').length+' bài · '+wn(last.d)+' ('+last.d+'): '+ST[last.st][0]:'Chưa có bài nào'));
+ const t=el('div');t.append(el('b',null,s.n+(s.nick?' ('+s.nick+')':'')),el('span',null,last?wn(last.d)+' ('+last.d+'): '+ST[last.st][0]:'Chưa có bài nào'));
  b.append(t);b.onclick=()=>{location.hash=s.id};pk.append(b)});
 $('back').onclick=()=>{location.hash='';};
 function sent(segs){const d=el('div','st');segs.forEach(([k,t])=>d.append(k==='R'?el('s',null,t):k==='G'?el('em',null,t):document.createTextNode(t)));return d}
